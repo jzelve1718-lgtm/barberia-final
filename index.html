@@ -54,7 +54,8 @@
             try {
                 await addDoc(collection(db, "citas"), { nombre, servicio, hora, fecha: new Date() });
                 const mensaje = `Hola, agendé una cita.\nNombre: ${nombre}\nServicio: ${servicio}\nHora: ${hora}`;
-                window.open(`https://wa.me/50488298187?text=${encodeURIComponent(mensaje)}`, '_blank');
+               const url = `https://api.whatsapp.com/send?phone=50488298187&text=${encodeURIComponent(mensaje)}`;
+window.location.href = url;
             } catch (e) { alert("Error al guardar"); }
         }
     </script>
